@@ -35,3 +35,8 @@ form.addEventListener('submit', e => {
     form.reset();
   }
 });
+
+// Buttons that preselect a service in the quote form
+document.querySelectorAll('[data-service]').forEach(btn =>
+  btn.addEventListener('click', () => { form.querySelector('select[name="service"]').value = btn.dataset.service; })
+);
